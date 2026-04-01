@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh api:*)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(mkdir -p ~/.claude/plugins/cache/anthropics-skills/pptx/unknown/skills/pptx/scripts/office)",
+      "Bash(mkdir -p ~/.claude/plugins/cache/anthropics-skills/pptx/unknown/skills/pptx/scripts)",
+      "Bash(curl -s \"https://raw.githubusercontent.com/anthropics/skills/refs/heads/main/skills/pptx/SKILL.md\" -o ~/.claude/plugins/cache/anthropics-skills/pptx/unknown/skills/pptx/SKILL.md)",
+      "Bash(curl -s \"https://raw.githubusercontent.com/anthropics/skills/refs/heads/main/skills/pptx/editing.md\" -o ~/.claude/plugins/cache/anthropics-skills/pptx/unknown/skills/pptx/editing.md)",
+      "Bash(curl -s \"https://raw.githubusercontent.com/anthropics/skills/refs/heads/main/skills/pptx/pptxgenjs.md\" -o ~/.claude/plugins/cache/anthropics-skills/pptx/unknown/skills/pptx/pptxgenjs.md)",
+      "Bash(curl -s \"https://api.github.com/repos/anthropics/skills/contents/skills/pptx/scripts\")",
+      "Bash(python3 -c \"import json,sys; [print\\(f['name'], f['type']\\) for f in json.load\\(sys.stdin\\)]\")"
+    ]
+  }
+}
