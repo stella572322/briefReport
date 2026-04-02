@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>陳思潔 Stella Chen | Product Manager</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --purple: #6B5CE7;
+    --purple-light: #A78BFA;
+    --purple-dark: #4C3D99;
+    --indigo: #1E1B4B;
+    --gold: #F59E0B;
+    --mint: #10B981;
+    --white: #FFFFFF;
+    --gray-100: #F5F3FF;
+    --gray-200: #EDE9FE;
+    --gray-400: #9CA3AF;
+    --gray-700: #374151;
+  }
+
+  body {
+    font-family: 'Segoe UI', 'PingFang TC', 'Noto Sans TC', sans-serif;
+    background: var(--indigo);
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+  }
+
+  /* ── Slide Container ── */
+  .deck {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    transform: translateX(60px);
+    padding: 40px 60px;
+  }
+
+  .slide.active {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateX(0);
+  }
+
+  .slide.exit {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+
+  /* ── Progress ── */
+  .progress {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 100;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .dot.active {
+    background: var(--purple-light);
+    width: 24px;
+    border-radius: 4px;
+  }
+
+  /* ── Nav Hints ── */
+  .nav-hint {
+    position: fixed;
+    bottom: 28px;
+    right: 40px;
+    color: rgba(255,255,255,0.3);
+    font-size: 12px;
+    z-index: 100;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── Slide Counter ── */
+  .slide-counter {
+    position: fixed;
+    top: 24px;
+    right: 40px;
+    color: rgba(255,255,255,0.3);
+    font-size: 13px;
+    z-index: 100;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ══════════════════════════════════════
+     SLIDE 1 — COVER
+  ══════════════════════════════════════ */
+  #s1 {
+    background: linear-gradient(135deg, #0F0C29 0%, #1E1B4B 50%, #24243e 100%);
+  }
+
+  #s1 .cover-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  #s1 .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+  }
+
+  #s1 .orb-1 {
+    width: 500px; height: 500px;
+    background: var(--purple);
+    top: -150px; left: -150px;
+  }
+
+  #s1 .orb-2 {
+    width: 400px; height: 400px;
+    background: #A78BFA;
+    bottom: -100px; right: -100px;
+  }
+
+  #s1 .orb-3 {
+    width: 250px; height: 250px;
+    background: var(--gold);
+    top: 30%; right: 15%;
+  }
+
+  #s1 .cover-content {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  #s1 .badge {
+    display: inline-block;
+    background: rgba(107, 92, 231, 0.2);
+    border: 1px solid rgba(107, 92, 231, 0.5);
+    color: var(--purple-light);
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s 0.2s both;
+  }
+
+  #s1 .name-zh {
+    font-size: 72px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: 0.08em;
+    line-height: 1;
+    animation: fadeUp 0.8s 0.4s both;
+  }
+
+  #s1 .name-en {
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--purple-light);
+    letter-spacing: 0.3em;
+    margin-top: 8px;
+    animation: fadeUp 0.8s 0.5s both;
+  }
+
+  #s1 .divider {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--purple), var(--gold));
+    border-radius: 2px;
+    margin: 28px auto;
+    animation: scaleIn 0.6s 0.8s both;
+  }
+
+  #s1 .tagline {
+    font-size: 20px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 400;
+    animation: fadeUp 0.8s 0.9s both;
+    line-height: 1.6;
+  }
+
+  #s1 .tagline strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  #s1 .pills {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 36px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 1.1s both;
+  }
+
+  #s1 .pill {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.8);
+    padding: 8px 20px;
+    border-radius: 24px;
+    font-size: 14px;
+  }
+
+  /* ══════════════════════════════════════
+     SLIDE 2 — WHO AM I
+  ══════════════════════════════════════ */
+  #s2 {
+    background: linear-gradient(160deg, #1a1a2e 0%, #16213e 100%);
+  }
+
+  .slide-header {
+    text-align: center;
+    margin-bottom: 48px;
+    width: 100%;
+  }
+
+  .section-label {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--purple-light);
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .slide-title {
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .slide-title span {
+    color: var(--purple-light);
+  }
+
+  #s2 .story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    width: 100%;
+    max-width: 900px;
+  }
+
+  .story-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(107,92,231,0.2);
+    border-radius: 16px;
+    padding: 28px;
+    transition: border-color 0.3s;
+  }
+
+  .story-card:hover {
+    border-color: rgba(107,92,231,0.5);
+  }
+
+  .story-card .icon {
+    font-size: 32px;
+    margin-bottom: 14px;
+  }
+
+  .story-card h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .story-card p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+  }
+
+  .story-card p strong {
+    color: var(--purple-light);
+    font-weight: 500;
+  }
+
+  /* ══════════════════════════════════════
+     SLIDE 3 — CAREER TIMELINE
+  ══════════════════════════════════════ */
+  #s3 {
+    background: linear-gradient(160deg, #0f0c29 0%, #1e1b4b 100%);
+  }
+
+  .timeline {
+    width: 100%;
+    max-width: 860px;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--purple) 0%, var(--purple-light) 100%);
+    transform: translateX(-50%);
+    opacity: 0.4;
+  }
+
+  .tl-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 28px;
+    position: relative;
+    gap: 0;
+  }
+
+  .tl-item:last-child { margin-bottom: 0; }
+
+  .tl-item.left {
+    flex-direction: row-reverse;
+    text-align: right;
+  }
+
+  .tl-item.right {
+    flex-direction: row;
+    text-align: left;
+  }
+
+  .tl-content {
+    width: calc(50% - 32px);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(107,92,231,0.2);
+    border-radius: 12px;
+    padding: 18px 22px;
+  }
+
+  .tl-dot {
+    width: 64px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    padding-top: 14px;
+    position: relative;
+  }
+
+  .tl-dot::after {
+    content: '';
+    width: 12px;
+    height: 12px;
+    background: var(--purple-light);
+    border: 2px solid var(--indigo);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(167,139,250,0.3);
+  }
+
+  .tl-content .period {
+    font-size: 11px;
+    color: var(--purple-light);
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .tl-content h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .tl-content .role {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 8px;
+  }
+
+  .tl-content .desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.6;
+  }
+
+  .tl-highlight {
+    display: inline-block;
+    background: rgba(107,92,231,0.15);
+    border: 1px solid rgba(107,92,231,0.3);
+    color: var(--purple-light);
+    font-size: 11px;
+    padding: 2px 10px;
+    border-radius: 10px;
+    margin-top: 8px;
+  }
+
+  /* ══════════════════════════════════════
+     SLIDE 4 — CORE COMPETENCIES
+  ══════════════════════════════════════ */
+  #s4 {
+    background: linear-gradient(160deg, #1a1a2e 0%, #0f0c29 100%);
+  }
+
+  .comp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    width: 100%;
+    max-width: 860px;
+  }
+
+  .comp-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(107,92,231,0.15);
+    border-radius: 16px;
+    padding: 24px 26px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  .comp-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(107,92,231,0.4);
+  }
+
+  .comp-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .comp-card:nth-child(1)::before { background: linear-gradient(90deg, #6B5CE7, #A78BFA); }
+  .comp-card:nth-child(2)::before { background: linear-gradient(90deg, #10B981, #34D399); }
+  .comp-card:nth-child(3)::before { background: linear-gradient(90deg, #F59E0B, #FCD34D); }
+  .comp-card:nth-child(4)::before { background: linear-gradient(90deg, #EF4444, #F87171); }
+
+  .comp-card .icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+
+  .comp-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .comp-card ul {
+    list-style: none;
+  }
+
+  .comp-card ul li {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    padding: 4px 0;
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .comp-card ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--purple-light);
+    font-size: 11px;
+  }
+
+  /* ══════════════════════════════════════
+     SLIDE 5 — KEY PROJECTS
+  ══════════════════════════════════════ */
+  #s5 {
+    background: linear-gradient(160deg, #0f0c29 0%, #1e1b4b 100%);
+    align-items: flex-start;
+  }
+
+  #s5 .inner {
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  .proj-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .proj-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(107,92,231,0.2);
+    border-radius: 16px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .proj-card .award-badge {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    background: linear-gradient(135deg, #F59E0B, #FCD34D);
+    color: #1a1a00;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 10px;
+    letter-spacing: 0.05em;
+  }
+
+  .proj-card .proj-tag {
+    font-size: 11px;
+    color: var(--purple-light);
+    letter-spacing: 0.15em;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .proj-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+    line-height: 1.4;
+    padding-right: 80px;
+  }
+
+  .proj-card .client {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 16px;
+  }
+
+  .proj-stats {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .proj-stat {
+    background: rgba(107,92,231,0.12);
+    border: 1px solid rgba(107,92,231,0.25);
+    border-radius: 8px;
+    padding: 8px 14px;
+    text-align: center;
+  }
+
+  .proj-stat .val {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--purple-light);
+    line-height: 1;
+  }
+
+  .proj-stat .lbl {
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 2px;
+  }
+
+  .proj-card ul {
+    list-style: none;
+  }
+
+  .proj-card ul li {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    padding: 4px 0 4px 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .proj-card ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--purple-light);
+    font-size: 10px;
+    top: 6px;
+  }
+
+  /* ══════════════════════════════════════
+     SLIDE 6 — IMPACT NUMBERS
+  ══════════════════════════════════════ */
+  #s6 {
+    background: linear-gradient(135deg, #1a0533 0%, #1e1b4b 50%, #0f2027 100%);
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    width: 100%;
+    max-width: 900px;
+    margin-bottom: 36px;
+  }
+
+  .metric-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(107,92,231,0.2);
+    border-radius: 16px;
+    padding: 28px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+
+  .metric-card:hover { transform: translateY(-6px); }
+
+  .metric-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+  }
+
+  .metric-card:nth-child(1)::after { background: var(--purple); }
+  .metric-card:nth-child(2)::after { background: var(--mint); }
+  .metric-card:nth-child(3)::after { background: var(--gold); }
+  .metric-card:nth-child(4)::after { background: #EF4444; }
+
+  .metric-num {
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 6px;
+    background: linear-gradient(135deg, var(--white), var(--purple-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .metric-unit {
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .metric-label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.4;
+    margin-top: 4px;
+  }
+
+  .insight-row {
+    display: flex;
+    gap: 16px;
+    width: 100%;
+    max-width: 900px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .insight-chip {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px;
+    padding: 10px 20px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .insight-chip .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    cursor: default;
+  }
+
+  /* ══════════════════════════════════════
+     SLIDE 7 — WHY PM
+  ══════════════════════════════════════ */
+  #s7 {
+    background: linear-gradient(160deg, #1a1a2e 0%, #0f0c29 100%);
+  }
+
+  #s7 .inner {
+    width: 100%;
+    max-width: 880px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: center;
+  }
+
+  #s7 .left-col {
+    position: relative;
+  }
+
+  #s7 .quote-block {
+    background: rgba(107,92,231,0.1);
+    border-left: 4px solid var(--purple);
+    border-radius: 0 12px 12px 0;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+
+  #s7 .quote-block p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.8;
+    font-style: italic;
+  }
+
+  #s7 .quote-block span {
+    color: var(--purple-light);
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  #s7 .strengths {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .strength-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(107,92,231,0.15);
+    border-radius: 12px;
+    padding: 16px;
+  }
+
+  .strength-item .s-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .strength-item h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .strength-item p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.5;
+  }
+
+  /* ══════════════════════════════════════
+     SLIDE 8 — CLOSING
+  ══════════════════════════════════════ */
+  #s8 {
+    background: linear-gradient(135deg, #0F0C29 0%, #1E1B4B 50%, #24243e 100%);
+    text-align: center;
+  }
+
+  #s8 .cover-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+
+  #s8 .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.12;
+  }
+
+  #s8 .orb-1 { width: 450px; height: 450px; background: var(--purple); bottom: -200px; left: 50%; transform: translateX(-50%); }
+  #s8 .orb-2 { width: 200px; height: 200px; background: var(--gold); top: 10%; left: 15%; }
+
+  #s8 .closing-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  #s8 .big-text {
+    font-size: 58px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 20px;
+    animation: fadeUp 0.8s 0.3s both;
+  }
+
+  #s8 .big-text .highlight {
+    background: linear-gradient(135deg, var(--purple-light), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  #s8 .sub {
+    font-size: 18px;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 40px;
+    animation: fadeUp 0.8s 0.5s both;
+    line-height: 1.7;
+  }
+
+  #s8 .contact-row {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.7s both;
+  }
+
+  .contact-chip {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.8);
+    padding: 12px 24px;
+    border-radius: 28px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.3s;
+  }
+
+  .contact-chip:hover {
+    background: rgba(107,92,231,0.2);
+    border-color: rgba(107,92,231,0.4);
+  }
+
+  /* ══════════════════════════════════════
+     ANIMATIONS
+  ══════════════════════════════════════ */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scaleX(0); }
+    to   { opacity: 1; transform: scaleX(1); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-10px); }
+  }
+
+  .animate-in > * {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .animate-in.triggered > *:nth-child(1) { opacity: 1; transform: none; transition-delay: 0.1s; }
+  .animate-in.triggered > *:nth-child(2) { opacity: 1; transform: none; transition-delay: 0.2s; }
+  .animate-in.triggered > *:nth-child(3) { opacity: 1; transform: none; transition-delay: 0.3s; }
+  .animate-in.triggered > *:nth-child(4) { opacity: 1; transform: none; transition-delay: 0.4s; }
+  .animate-in.triggered > *:nth-child(5) { opacity: 1; transform: none; transition-delay: 0.5s; }
+  .animate-in.triggered > *:nth-child(6) { opacity: 1; transform: none; transition-delay: 0.6s; }
+
+  /* counter animation */
+  .count-num { display: inline-block; }
+
+  /* scrollable slide content for small screens */
+  .slide-inner-scroll {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="deck">
+
+  <!-- SLIDE 1: COVER -->
+  <div class="slide active" id="s1">
+    <div class="cover-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="cover-content">
+      <div class="badge">Product Manager · Self Introduction</div>
+      <div class="name-zh">陳思潔</div>
+      <div class="name-en">STELLA CHEN</div>
+      <div class="divider"></div>
+      <div class="tagline">
+        將<strong>模糊需求</strong>轉化為可落地產品的<strong>跨領域轉譯者</strong><br>
+        3 年政府級 B2B 系統全端產品規劃經驗
+      </div>
+      <div class="pills">
+        <div class="pill">📋 PRD &amp; 需求分析</div>
+        <div class="pill">🔗 跨團隊協作</div>
+        <div class="pill">🎨 UI/UX 設計</div>
+        <div class="pill">🏛️ 政府大型系統</div>
+        <div class="pill">🎯 B2B SaaS</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: WHO AM I -->
+  <div class="slide" id="s2">
+    <div class="slide-header">
+      <span class="section-label">About Me</span>
+      <h2 class="slide-title">我是誰，我從哪裡來</h2>
+    </div>
+    <div class="story-grid animate-in">
+      <div class="story-card">
+        <div class="icon">🏗️</div>
+        <h3>政府 B2B 系統專家</h3>
+        <p>在<strong>日陞空間資訊</strong>負責 2 項直轄市級大型系統產品，涵蓋工程履約管理與 GIS 城市基礎設施管理，深度理解政府採購、多利害關係人協調與複雜業務邏輯。</p>
+      </div>
+      <div class="story-card">
+        <div class="icon">🔄</div>
+        <h3>設計師 → 產品管理者</h3>
+        <p>從 UI/UX 設計起步，在實際專案中<strong>主動承擔需求整合、PRD 撰寫、跨角色溝通</strong>等 PM 核心工作，確認自己的影響力在「讓產品更清晰」而非「讓設計更美觀」。</p>
+      </div>
+      <div class="story-card">
+        <div class="icon">⚙️</div>
+        <h3>技術底層 × 使用者思維</h3>
+        <p>透過全職進修 JavaScript、HTML/CSS 與前後端 API 邏輯，能<strong>精準與工程師對話</strong>，理解技術可行性，同時以 Maze 執行使用者行為數據分析，確保設計決策有據可依。</p>
+      </div>
+      <div class="story-card">
+        <div class="icon">🎯</div>
+        <h3>目標：B2B / SaaS PM</h3>
+        <p>將政府企業級系統的複雜利害關係人管理、需求解構與系統轉型經驗，<strong>投入 B2B 或 SaaS 產品</strong>，持續在規模化產品中創造更大價值。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: CAREER TIMELINE -->
+  <div class="slide" id="s3">
+    <div class="slide-header">
+      <span class="section-label">Career Journey</span>
+      <h2 class="slide-title">職涯<span> 歷程</span></h2>
+    </div>
+    <div class="timeline animate-in">
+
+      <div class="tl-item left">
+        <div class="tl-content">
+          <div class="period">2018.07 – 2019.01</div>
+          <h3>國際教育交流協會</h3>
+          <div class="role">計畫專員</div>
+          <div class="desc">負責海外計畫說明會與雇主見面會活動規劃，建立跨文化溝通與活動執行能力。</div>
+        </div>
+        <div class="tl-dot"></div>
+        <div style="width: calc(50% - 32px);"></div>
+      </div>
+
+      <div class="tl-item right">
+        <div style="width: calc(50% - 32px);"></div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="period">2019.03 – 2020.06</div>
+          <h3>恩納德生技</h3>
+          <div class="role">北區行政內勤</div>
+          <div class="desc">0→1 建立新產品 SOP，以 ERP 管理骨材庫存，擔任業務與客戶橋樑進行引導式需求訪談。</div>
+          <span class="tl-highlight">流程優化 × 需求訪談</span>
+        </div>
+      </div>
+
+      <div class="tl-item left">
+        <div class="tl-content">
+          <div class="period">2021.01 – 2022.12</div>
+          <h3>職能重塑 · 全職進修</h3>
+          <div class="role">UX 研究 × 前端基礎</div>
+          <div class="desc">銀色大門老人送餐平台 UX 研究；Lidemy 前端課程學習 JS / HTML / API 邏輯，降低設計與開發鴻溝。</div>
+          <span class="tl-highlight">Figma · Maze · JavaScript</span>
+        </div>
+        <div class="tl-dot"></div>
+        <div style="width: calc(50% - 32px);"></div>
+      </div>
+
+      <div class="tl-item right">
+        <div style="width: calc(50% - 32px);"></div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="period">2023.03 – Present</div>
+          <h3>日陞空間資訊</h3>
+          <div class="role">UI/UX Designer（實質 PM）</div>
+          <div class="desc">主導 24 個系統模組從 0→1 完整落地，榮獲第 21 屆金圖獎「應用系統獎」。</div>
+          <span class="tl-highlight">🏆 金圖獎 · 100% 準時交付</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SLIDE 4: CORE COMPETENCIES -->
+  <div class="slide" id="s4">
+    <div class="slide-header">
+      <span class="section-label">Core Competencies</span>
+      <h2 class="slide-title">核心<span> 能力</span></h2>
+    </div>
+    <div class="comp-grid animate-in">
+      <div class="comp-card">
+        <div class="icon">📋</div>
+        <h3>產品定義與規劃</h3>
+        <ul>
+          <li>需求訪談 → PRD 撰寫 → User Stories</li>
+          <li>User Journey 梳理與系統流程設計</li>
+          <li>MVP 範疇界定與 Roadmap 規劃</li>
+          <li>功能優先級排序（MoSCoW / RICE）</li>
+        </ul>
+      </div>
+      <div class="comp-card">
+        <div class="icon">🔗</div>
+        <h3>專案管理與跨團隊協作</h3>
+        <ul>
+          <li>跨部門溝通（Dev / Design / QA / 客戶）</li>
+          <li>時程規劃、風險管控與需求衝突解決</li>
+          <li>利害關係人管理（5+ 政府單位整合）</li>
+          <li>Scrum 敏捷概念，資訊透明化管理</li>
+        </ul>
+      </div>
+      <div class="comp-card">
+        <div class="icon">⚙️</div>
+        <h3>系統邏輯分析</h3>
+        <ul>
+          <li>複雜業務流程自動化設計</li>
+          <li>資訊架構（IA）設計與 API 溝通邏輯</li>
+          <li>前後端技術理解（JS / HTML / CSS）</li>
+          <li>GIS 圖資系統 × 企業級系統整合</li>
+        </ul>
+      </div>
+      <div class="comp-card">
+        <div class="icon">🎨</div>
+        <h3>使用者體驗優化</h3>
+        <ul>
+          <li>Figma 高擬真原型與互動設計</li>
+          <li>Maze 使用者行為數據分析</li>
+          <li>企業級 UI 設計規範建立</li>
+          <li>教育訓練規劃與使用者研究（親和圖 / CJM）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: KEY PROJECTS -->
+  <div class="slide" id="s5">
+    <div class="slide-inner-scroll">
+      <div class="slide-header">
+        <span class="section-label">Representative Projects</span>
+        <h2 class="slide-title">代表性<span> 專案</span></h2>
+      </div>
+      <div class="proj-grid animate-in" style="max-width:900px; width:100%;">
+        <div class="proj-card">
+          <div class="proj-tag">Project 01 · 2023–2025</div>
+          <div class="award-badge">🏅 金圖獎</div>
+          <h3>台北市衛工處<br>污水下水道管理系統</h3>
+          <div class="client">GIS-based 城市基礎設施管理平台 · 5 年持續營運</div>
+          <div class="proj-stats">
+            <div class="proj-stat"><div class="val">13</div><div class="lbl">功能模組</div></div>
+            <div class="proj-stat"><div class="val">93<span style="font-size:14px">%</span></div><div class="lbl">訓練滿意度</div></div>
+            <div class="proj-stat"><div class="val">45<span style="font-size:14px">萬</span></div><div class="lbl">GIS 資料筆數</div></div>
+          </div>
+          <ul>
+            <li>整合 GIS 圖資、行動 App、BI 決策儀表板三大系統</li>
+            <li>設計 Video-GIS 同步技術，點擊地圖顯示管內影像</li>
+            <li>執行 45 萬筆資料治理，修正邏輯錯誤與格式標準化</li>
+            <li>教育訓練滿意度從第一階段 70% → 第二階段 93%</li>
+          </ul>
+        </div>
+        <div class="proj-card">
+          <div class="proj-tag">Project 02 · 2023–2025</div>
+          <h3>台北市工務局<br>工程履約管理系統</h3>
+          <div class="client">企業級多模組管理系統 · App + Web 跨平台</div>
+          <div class="proj-stats">
+            <div class="proj-stat"><div class="val">11</div><div class="lbl">功能模組</div></div>
+            <div class="proj-stat"><div class="val">80<span style="font-size:14px">%+</span></div><div class="lbl">使用者滿意度</div></div>
+            <div class="proj-stat"><div class="val">5<span style="font-size:14px">+</span></div><div class="lbl">整合政府單位</div></div>
+          </div>
+          <ul>
+            <li>整合 5+ 政府單位分散且衝突的需求，建立統一邏輯架構</li>
+            <li>獨立完成 11 個功能模組的 PRD 與 Mockup</li>
+            <li>數位化工程標案全生命週期（預算分配 → 履約保證到期提醒）</li>
+            <li>在頻繁需求變更環境下維持 100% 準時交付率</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: IMPACT NUMBERS -->
+  <div class="slide" id="s6">
+    <div class="slide-header">
+      <span class="section-label">Impact &amp; Results</span>
+      <h2 class="slide-title">用數字說話</h2>
+    </div>
+    <div class="metrics-grid animate-in">
+      <div class="metric-card">
+        <div class="metric-num"><span class="count-num" data-target="24">0</span></div>
+        <div class="metric-label">獨立主導系統<br>功能模組</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num"><span class="count-num" data-target="93">0</span><span class="metric-unit" style="font-size:28px;background:linear-gradient(135deg,#fff,#A78BFA);-webkit-background-clip:text;-webkit-text-fill-color:transparent">%</span></div>
+        <div class="metric-label">教育訓練滿意度<br>最高達成</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num"><span class="count-num" data-target="100">0</span><span class="metric-unit" style="font-size:28px;background:linear-gradient(135deg,#fff,#A78BFA);-webkit-background-clip:text;-webkit-text-fill-color:transparent">%</span></div>
+        <div class="metric-label">專案準時<br>交付率</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num"><span class="count-num" data-target="20">0</span><span class="metric-unit" style="font-size:28px;background:linear-gradient(135deg,#fff,#A78BFA);-webkit-background-clip:text;-webkit-text-fill-color:transparent">%↓</span></div>
+        <div class="metric-label">前期溝通時程<br>縮短比例</div>
+      </div>
+    </div>
+    <div class="insight-row">
+      <div class="insight-chip"><div class="dot" style="background:#6B5CE7; cursor:default;"></div>滿意度 70% → 93%，迭代驅動成長</div>
+      <div class="insight-chip"><div class="dot" style="background:#F59E0B; cursor:default;"></div>榮獲第 21 屆金圖獎「應用系統獎」</div>
+      <div class="insight-chip"><div class="dot" style="background:#10B981; cursor:default;"></div>整合 5+ 政府單位，建立統一系統邏輯</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: WHY PM -->
+  <div class="slide" id="s7">
+    <div class="slide-header">
+      <span class="section-label">Why Product Management</span>
+      <h2 class="slide-title">為何選擇 <span>PM</span></h2>
+    </div>
+    <div class="inner">
+      <div class="left-col animate-in">
+        <div class="quote-block">
+          <p>我在過去工作中發現，最大的成就感不是<span>「設計完成」</span>，而是<span>「專案變得更清楚、更高效」</span>。每次我主動整合需求、預見風險、讓團隊達成對齊——那才是我真正的價值所在。</p>
+        </div>
+      </div>
+      <div class="strengths animate-in">
+        <div class="strength-item">
+          <div class="s-icon">🔍</div>
+          <div>
+            <h4>需求解構力</h4>
+            <p>將模糊的政策與業務需求，轉化為技術可執行的 PRD 與清晰 User Stories。</p>
+          </div>
+        </div>
+        <div class="strength-item">
+          <div class="s-icon">🌉</div>
+          <div>
+            <h4>跨角色轉譯力</h4>
+            <p>能同時與工程師談技術可行性、與客戶談業務價值、與設計師談使用者體驗。</p>
+          </div>
+        </div>
+        <div class="strength-item">
+          <div class="s-icon">🧭</div>
+          <div>
+            <h4>風險預見力</h4>
+            <p>在高度不確定的政府專案環境中，提前識別需求衝突，主動提出解決方案。</p>
+          </div>
+        </div>
+        <div class="strength-item">
+          <div class="s-icon">📊</div>
+          <div>
+            <h4>數據驅動迭代</h4>
+            <p>以使用者滿意度追蹤、行為數據分析為依據持續優化，而非憑直覺判斷。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 8: CLOSING -->
+  <div class="slide" id="s8">
+    <div class="cover-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+    </div>
+    <div class="closing-content">
+      <div class="big-text">
+        讓我來把<br>
+        <span class="highlight">複雜的產品問題</span><br>
+        變得清晰可執行
+      </div>
+      <div class="sub">
+        3 年政府 B2B 系統實戰 · 從設計思維到產品策略的完整進化<br>
+        期待與您共同打造使用者真正需要的產品
+      </div>
+      <div class="contact-row">
+        <div class="contact-chip">📧 yuxiangsu0220@gmail.com</div>
+        <div class="contact-chip">📱 +886 980 517 778</div>
+        <div class="contact-chip">📍 Taipei, Taiwan</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end deck -->
+
+<!-- Progress Dots -->
+<div class="progress" id="progress"></div>
+
+<!-- Nav Hint -->
+<div class="nav-hint">← → 或 點擊切換</div>
+
+<!-- Slide Counter -->
+<div class="slide-counter" id="counter">1 / 8</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const progressEl = document.getElementById('progress');
+  const counterEl = document.getElementById('counter');
+  let current = 0;
+  let isAnimating = false;
+
+  // Build progress dots
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', () => goTo(i));
+    progressEl.appendChild(d);
+  });
+
+  function updateProgress() {
+    document.querySelectorAll('.dot').forEach((d, i) => {
+      d.classList.toggle('active', i === current);
+    });
+    counterEl.textContent = `${current + 1} / ${slides.length}`;
+  }
+
+  function triggerAnimations(slide) {
+    // Animate-in groups
+    slide.querySelectorAll('.animate-in').forEach(el => {
+      el.classList.remove('triggered');
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => el.classList.add('triggered'));
+      });
+    });
+
+    // Counter animation
+    slide.querySelectorAll('.count-num').forEach(el => {
+      const target = parseInt(el.dataset.target);
+      let start = null;
+      const duration = 1200;
+      const step = (ts) => {
+        if (!start) start = ts;
+        const progress = Math.min((ts - start) / duration, 1);
+        const ease = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(ease * target);
+        if (progress < 1) requestAnimationFrame(step);
+      };
+      setTimeout(() => requestAnimationFrame(step), 200);
+    });
+  }
+
+  function goTo(index) {
+    if (isAnimating || index === current) return;
+    isAnimating = true;
+
+    const from = slides[current];
+    const to = slides[index];
+
+    from.classList.add('exit');
+    from.classList.remove('active');
+
+    setTimeout(() => {
+      from.classList.remove('exit');
+      to.classList.add('active');
+      current = index;
+      updateProgress();
+      triggerAnimations(to);
+      isAnimating = false;
+    }, 400);
+  }
+
+  function next() { if (current < slides.length - 1) goTo(current + 1); }
+  function prev() { if (current > 0) goTo(current - 1); }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); next(); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); prev(); }
+  });
+
+  // Touch/swipe
+  let touchStartX = 0;
+  document.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 50) { dx < 0 ? next() : prev(); }
+  }, { passive: true });
+
+  // Click to advance (but not on dots)
+  document.querySelector('.deck').addEventListener('click', e => {
+    if (!e.target.classList.contains('dot')) next();
+  });
+
+  // Init first slide animations
+  triggerAnimations(slides[0]);
+  updateProgress();
+</script>
+</body>
+</html>
